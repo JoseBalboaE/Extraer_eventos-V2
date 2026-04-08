@@ -1,0 +1,11 @@
+paths:
+  workpath_in: \\nas-cen1\DPID\0-MarchaBlanca
+  workpath_out: \\nas-cen1\DPID\18 Reportes Informe Mensual\
+
+params:
+  subject_pattern: "aspectos relevantes de programación intradiaria"
+  pid_pattern: "mediante el presente y por indicación del jefe de turno del cdc"
+  start_marker : "eventos"
+  end_marker : "resultados"
+  mail: "prog.intradiaria@coordinador.cl"
+  

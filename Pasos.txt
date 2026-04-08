@@ -1,0 +1,22 @@
+Primero paso: Crear Ambiente
+
+python -m venv .venv 
+
+Segundo Paso: Activar ambiente.
+
+cd .venv
+cd Scripts
+activate
+cd ..
+cd ..
+
+Tercer Paso: Instalar librerías
+
+pip install -r requirements.txt
+
+Si siguen problemas: Instalar archivo de SpaCy con ambiente activado.
+
+python -m spacy download es_core_news_sm
+
+
+
