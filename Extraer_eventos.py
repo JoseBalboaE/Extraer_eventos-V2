@@ -92,7 +92,8 @@ except Exception as e:
 # Apply filter
 #olMailItem=43
 #filtered_items = [item for item in shared_inbox.Items if item.Class == olMailItem and start_date<=item.ReceivedTime.replace(tzinfo=None) <= end_date]
-items=shared_inbox.Items
+target_folder = shared_inbox.Folders["Programación PID"]
+items = target_folder.Items
 items.Sort("[ReceivedTime]", True)
 filtered_items = items.Restrict(filter_query)
 print (f'{len(filtered_items)} en filtro de fechas')
@@ -135,6 +136,10 @@ for item in filtered_items:
         capture = False
         extracted_lines = []
 
+
+        #Se carga el modelo clasificador
+        modelo = joblib.load("modelo_clasificador.pkl")
+
         for line in lines:
             line = strip_bullet_prefix(line) 
             if len(line)>1:
@@ -165,7 +170,6 @@ for item in filtered_items:
                         break
                     if capture and len(line)>1 and mes_num == format(MesFiltro,'02'):
                     # if mes_num == format(MesFiltro,'02'):
-                        modelo = joblib.load("modelo_clasificador.pkl")
                         line=line.strip()
                         categoria = modelo.predict([line])[0]
                         resultados.append({
